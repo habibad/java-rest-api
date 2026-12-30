@@ -4,6 +4,8 @@ import java.util.List;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.telusko.springbootrest.model.JobPost;
@@ -20,14 +22,18 @@ public class JobRestController {
 	
 
 	@GetMapping("jobPosts")
-	public List<JobPost> getAllJobs() {
+	public ResponseEntity<?>  getAllJobs() {
 		System.out.println();
 		List<JobPost> listJobPost = service.getAllJobs();
-		for(JobPost jobPost : listJobPost){
-			System.out.println("all job post is: " + jobPost);
+		if(listJobPost == null || listJobPost.isEmpty()){
+			ResponseEntity responseEntity = new ResponseEntity<>("data not found", HttpStatus.NOT_FOUND);
+			return responseEntity;
+		}
+		else{
+			ResponseEntity responseEntity = new ResponseEntity<>(listJobPost, HttpStatus.OK);
+			return responseEntity;
 		}
 
-		return listJobPost;
 		
 	}
 	
